@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro'
+
+const images = [
+    { id: 1, src: "https://picsum.photos/seed/a/600/400", title: "Mountain Lake", tags: ["nature", "landscape"] },
+    { id: 2, src: "https://picsum.photos/seed/b/600/400", title: "City Lights", tags: ["urban", "night"] },
+    { id: 3, src: "https://picsum.photos/seed/c/600/400", title: "Forest Path", tags: ["nature", "forest"] },
+    { id: 4, src: "https://picsum.photos/seed/d/600/400", title: "Ocean Sunset", tags: ["nature", "sunset"] },
+    { id: 5, src: "https://picsum.photos/seed/e/600/400", title: "Street Art", tags: ["urban", "art"] },
+    { id: 6, src: "https://picsum.photos/seed/f/600/400", title: "Snow Peaks", tags: ["nature", "winter"] },
+    { id: 7, src: "https://picsum.photos/seed/g/600/400", title: "Café Corner", tags: ["urban", "cozy"] },
+    { id: 8, src: "https://picsum.photos/seed/h/600/400", title: "Wildflowers", tags: ["nature", "flowers"] },
+    { id: 9, src: "https://picsum.photos/seed/i/600/400", title: "Rainy Window", tags: ["mood", "rain"] },
+]
+---
+<Layout title="Image Gallery">
+    <h1 class="text-3xl font-bold mb-6">Gallery</h1>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {images.map(img => (
+            <div class="group relative rounded-xl overflow-hidden bg-gray-900 border border-gray-800 hover:border-gray-600 transition-colors">
+                <img src={img.src} alt={img.title} class="w-full h-56 object-cover" loading="lazy" />
+                <div class="p-3">
+                    <h3 class="font-medium">{img.title}</h3>
+                    <div class="flex gap-2 mt-2">
+                        {img.tags.map(tag => (
+                            <span class="text-xs bg-gray-800 px-2 py-0.5 rounded-full text-gray-400">{tag}</span>
+                        ))}
+                    </div>
+                </div>
+            </div>
+        ))}
+    </div>
+</Layout>

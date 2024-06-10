@@ -18,3 +18,5 @@ npm run dev
 ```
 
 For uploads, set up a Cloudinary account and add your credentials.
+
+Images use native lazy loading.
